@@ -1,0 +1,122 @@
+body{
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.wrap {
+    background: #f0f2f5;
+    border-radius: 12px;
+    max-width: 420px;
+    margin: 1rem auto;
+    overflow: hidden;
+    border: 1px solid #d0d5dd;
+  }
+  .topbar {
+    background: #1a9fc4;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .body {
+    background: #fff;
+    padding: 28px 28px 24px;
+  }
+  .gauge-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .gauge-svg { width: 200px; height: 200px; }
+  .gauge-num {
+    font-size: 44px;
+    font-weight: 300;
+    color: #1a1a2e;
+    text-align: center;
+    line-height: 1;
+    margin-top: -8px;
+    transition: color 0.3s;
+  }
+  .gauge-num.warn { color: #f59e0b; }
+  .gauge-num.crit { color: #ef4444; font-weight: 600; }
+  .gauge-unit {
+    font-size: 12px;
+    color: #94a3b8;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 4px;
+  }
+  .btns { display: flex; flex-direction: column; gap: 10px; }
+  .btn-inject {
+    padding: 16px;
+    border-radius: 8px;
+    border: none;
+    background: #1a9fc4;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+  }
+  .btn-inject:hover:not(:disabled) { background: #1589aa; }
+  .btn-inject:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-reset {
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    color: #374151;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-reset:hover { background: #f9fafb; }
+  .overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(220,38,38,0.96);
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    z-index: 10;
+  }
+  .overlay.show { display: flex; }
+  .overlay-icon { font-size: 52px; margin-bottom: 12px; }
+  .overlay-title {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .overlay-sub {
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+  .btn-escape {
+    padding: 14px 32px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-escape:hover { background: rgba(255,255,255,0.15); }
+  .container { position: relative; }

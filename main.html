@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+<h2 class="sr-only">Monitor de pressão da autoclave AC-424 — CME Hospital Saúde Vital</h2>
+
+<div class="wrap">
+  <div class="topbar">
+    <span>CME — Central de Material e Esterilização</span>
+    <span>Equipamento: AC-424</span>
+  </div>
+  <div class="container">
+    <div class="body">
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-dasharray="440" stroke-dashoffset="110" stroke-linecap="round" transform="rotate(135 100 100)"/>
+          <circle id="gaugeFill" cx="100" cy="100" r="80" fill="none" stroke="#1a9fc4" stroke-width="10" stroke-dasharray="440" stroke-dashoffset="330" stroke-linecap="round" transform="rotate(135 100 100)" style="transition: stroke-dashoffset 0.5s ease, stroke 0.4s;"/>
+          <text x="100" y="108" text-anchor="middle" font-size="36" font-weight="300" fill="#1a1a2e" id="svgNum">0.0</text>
+          <text x="100" y="128" text-anchor="middle" font-size="11" fill="#94a3b8" letter-spacing="2">LIBRAS / PSI</text>
+        </svg>
+      </div>
+      <div class="btns">
+        <button class="btn-inject" id="btnInject" onclick="injetar()">Injetar Vapor (+5 PSI)</button>
+        <button class="btn-reset" onclick="resetar()">Abrir Válvula de Escape (Reset)</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay-icon">⚠️</div>
+      <div class="overlay-title">Alerta: Pressão Crítica</div>
+      <div class="overlay-sub">Pressão atingiu <strong>30 PSI</strong>.<br>Risco de rompimento da válvula.<br>Sistema de injeção travado.</div>
+      <button class="btn-escape" onclick="resetar()">Abrir Válvula de Escape</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
